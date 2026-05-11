@@ -1,0 +1,37 @@
+# ========================================
+# GO DATA CLI - Git Ignore
+# ========================================
+
+# ------------------------
+# Go Build Files
+# ------------------------
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# ------------------------
+# Generated Dataset Files
+# ------------------------
+processed/
+history.log
+temp_dataset.csv
+
+# ------------------------
+# Legacy Generated Files
+# ------------------------
+cleaned_dataset.csv
+
+# ------------------------
+# IDE & Editor
+# ------------------------
+.vscode/
+
+# ------------------------
+# Operating System Files
+# ------------------------
+.DS_Store
+Thumbs.db

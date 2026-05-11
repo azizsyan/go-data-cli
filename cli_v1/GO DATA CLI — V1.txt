@@ -1,0 +1,69 @@
+# GO DATA CLI — V1
+
+Basic dataset statistics CLI built with Go.
+
+## Features
+- Row count
+- Column count
+- Missing values detection
+- CSV dataset analysis
+
+---
+
+## Installation
+
+```bash
+go run main.go stats
+```
+
+---
+
+## Example Output
+
+```text
+================================
+      GO DATA CLI - V1
+================================
+Dataset Statistics
+------------------
+Rows: 4
+Columns: 4
+Missing Values: 1
+```
+
+---
+
+## Project Structure
+
+```bash
+cli_v1/
+├── cmd/
+├── sample-data/
+├── screenshots/
+├── main.go
+└── README.md
+```
+
+---
+
+## Screenshot
+
+Terminal statistics output:
+
+![Stats Command](screenshots/stats-command.png)
+
+---
+
+## Technologies
+- Go
+- Cobra CLI
+
+---
+
+## Purpose
+
+This project was created to learn:
+- CLI development
+- CSV processing
+- basic data analytics
+- command architecture

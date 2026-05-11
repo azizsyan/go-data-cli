@@ -1,0 +1,118 @@
+# GO DATA CLI — V2
+
+Professional CSV processing and validation CLI built with Go.
+
+---
+
+## Features
+
+- Dataset statistics
+- Missing values detection
+- Duplicate row detection
+- Empty row detection
+- CSV cleaning
+- Cleaned dataset generation
+
+---
+
+## Commands
+
+### Dataset Statistics
+
+```bash
+go run main.go stats sample-data/hypertension_dataset.csv
+```
+
+### Dataset Validation
+
+```bash
+go run main.go validate sample-data/hypertension_dataset.csv
+```
+
+### Dataset Cleaning
+
+```bash
+go run main.go clean sample-data/hypertension_dataset.csv
+```
+
+---
+
+## Example Validation Output
+
+```text
+================================
+      GO DATA CLI - V2
+================================
+
+Validation Report
+-----------------
+Dataset: sample-data/hypertension_dataset.csv
+
+Missing Values: 0
+Duplicate Rows: 0
+Empty Rows: 0
+```
+
+---
+
+## Project Structure
+
+```bash
+cli_v2/
+├── cmd/
+├── sample-data/
+├── screenshots/
+├── main.go
+└── README.md
+```
+
+---
+
+## Screenshots
+
+### Dataset Statistics
+![Stats Command](screenshots/stats-command.png)
+
+### Dataset Validation
+![Validate Command](screenshots/validate-command.png)
+
+### Dataset Cleaning
+![Clean Command](screenshots/clean-command.png)
+
+---
+
+## Technologies
+
+- Go
+- Cobra CLI
+- CSV Processing
+
+---
+
+## Current Limitations
+
+- Still uses ReadAll()
+- Entire dataset loaded into memory
+- Not optimized for very large datasets
+- No streaming processing yet
+
+---
+
+## Future Improvements (V3)
+
+- Streaming CSV processing
+- Large dataset support
+- URL dataset fetching
+- Concurrent processing
+- Modular internal architecture
+
+---
+
+## Purpose
+
+This project was built to learn:
+- CLI development
+- Data validation
+- Data preprocessing
+- Automation tooling
+- Data engineering workflow

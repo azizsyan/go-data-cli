@@ -1,0 +1,298 @@
+# GO DATA CLI — V3
+
+Scalable data processing and validation CLI built with Go.
+
+---
+
+## Overview
+
+GO DATA CLI — V3 is a scalable command-line toolkit designed for CSV data processing, validation, and preprocessing workflows.
+
+This version introduces:
+- streaming CSV processing
+- remote dataset fetching
+- versioned cleaning pipelines
+- processing history tracking
+- scalable internal architecture
+
+The project focuses on practical data engineering concepts using Go.
+
+---
+
+## Features
+
+### Data Processing
+- Streaming CSV processing
+- Large dataset support
+- Dataset statistics
+- Missing value detection
+- Duplicate row detection
+- Empty row detection
+
+### Data Cleaning
+- Missing value handling
+- Duplicate removal
+- Empty row removal
+- Whitespace normalization
+- Versioned cleaned datasets
+
+### Remote Dataset Support
+- Local CSV processing
+- Direct CSV URL fetching
+- GitHub raw CSV support
+- Remote dataset validation
+
+### Engineering Features
+- Modular internal architecture
+- Processing history tracking
+- WIB timezone logging
+- Scalable streaming workflow
+- Adaptive error handling
+
+---
+
+## Commands
+
+### Dataset Statistics
+
+```bash
+go run main.go stats sample-data/hypertension_dataset.csv
+```
+
+### Remote Dataset Statistics
+
+```bash
+go run main.go stats https://raw.githubusercontent.com/cs109/2014_data/master/countries.csv
+```
+
+### Dataset Validation
+
+```bash
+go run main.go validate sample-data/hypertension_dataset.csv
+```
+
+### Fill Missing Values
+
+```bash
+go run main.go clean sample-data/sample.csv --fill-na
+```
+
+### Remove Duplicate Rows
+
+```bash
+go run main.go clean sample-data/sample.csv --remove-duplicates
+```
+
+### Remove Missing Rows
+
+```bash
+go run main.go clean sample-data/sample.csv --remove-missing
+```
+
+### Combined Cleaning Operations
+
+```bash
+go run main.go clean sample-data/sample.csv --fill-na --remove-duplicates
+```
+
+---
+
+## Streaming Architecture
+
+V3 uses streaming CSV processing instead of loading the entire dataset into memory.
+
+Instead of:
+
+```go
+ReadAll()
+```
+
+the application processes datasets row-by-row using:
+
+```go
+Read()
+```
+
+This approach improves:
+- memory efficiency
+- scalability
+- large dataset support
+- processing performance
+
+---
+
+## Versioned Cleaning Pipeline
+
+Every cleaning operation automatically generates a versioned processed dataset.
+
+Example:
+
+```text
+processed/
+├── cleaned_v1746982000_fill-na.csv
+├── cleaned_v1746982100_remove-duplicates.csv
+└── cleaned_v1746982200_remove-missing.csv
+```
+
+This workflow helps preserve:
+- dataset history
+- processing lineage
+- auditability
+- rollback capability
+
+---
+
+## Processing History System
+
+Every processing operation is automatically logged into:
+
+```text
+history.log
+```
+
+The history system records:
+- operation type
+- input dataset
+- output dataset
+- WIB timestamps
+
+Example:
+
+```text
+[2026-05-12 01:42 WIB]
+
+Operation:
+- fill-na
+- remove-duplicates
+
+Input:
+sample.csv
+
+Output:
+processed/cleaned_v1746982000_fill-na_remove-duplicates.csv
+```
+
+---
+
+## Remote Dataset Fetching
+
+V3 supports direct remote CSV processing using:
+- GitHub raw CSV links
+- direct CSV URLs
+
+Example:
+
+```bash
+go run main.go stats https://raw.githubusercontent.com/cs109/2014_data/master/countries.csv
+```
+
+The application automatically:
+- detects remote URLs
+- downloads temporary datasets
+- processes streamed CSV data
+
+---
+
+## Project Structure
+
+```bash
+cli_v3/
+│
+├── cmd/
+│
+├── internal/
+│   ├── csv/
+│   └── fetch/
+│
+├── pkg/
+│   └── utils/
+│
+├── sample-data/
+├── screenshots/
+├── docs/
+│
+├── processed/
+├── README.md
+└── main.go
+```
+
+---
+
+## Screenshots
+
+### Dataset Statistics
+![Stats](screenshots/stats-v3.png)
+
+### Dataset Validation
+![Validate](screenshots/validate-v3.png)
+
+### Fill Missing Values
+![Fill Missing](screenshots/fill-na-v3.png)
+
+### Remove Duplicate Rows
+![Remove Duplicate](screenshots/remove-duplicates-v3.png)
+
+### Remote Dataset Fetching
+![Remote Fetch](screenshots/remote-fetch-v3.png)
+
+### Processing History
+![History Log](screenshots/history-log-v3.png)
+
+---
+
+## Technologies
+
+- Go
+- Cobra CLI
+- Streaming CSV Processing
+- HTTP Remote Fetching
+
+---
+
+## Engineering Concepts
+
+This project explores:
+- CLI engineering
+- Data preprocessing
+- Streaming architecture
+- Scalable CSV processing
+- ETL workflow concepts
+- Audit trail systems
+- Data lineage
+- Remote dataset handling
+- Defensive programming
+
+---
+
+## Current Limitations
+
+- Kaggle dataset pages are not directly supported
+- Google Drive preview links are not fully supported
+- No concurrent processing yet
+- No database integration yet
+
+---
+
+## Future Improvements
+
+- Concurrent processing
+- PostgreSQL integration
+- Parquet support
+- Cloud storage integration
+- REST API version
+- Docker deployment
+- Interactive dashboard
+- Distributed processing support
+
+---
+
+## Purpose
+
+This project was built to explore:
+- scalable CLI development
+- data engineering workflows
+- preprocessing pipelines
+- streaming data systems
+- backend engineering concepts
+
+---
